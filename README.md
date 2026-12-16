@@ -2,6 +2,8 @@
 
 [LinkedIn](https://www.linkedin.com/in/db003)  ·  [Analytics portfolio](https://dipankarbagade.github.io/ProtofolioDA/)  ·  [Product design](https://dipankarbagade.github.io/product-design-portfolio/)  ·  [Email](mailto:bagadedrm222@gmail.com)  ·  [Freelance enquiries](mailto:dipankarbagade5@gmail.com)
 
+I love exploring new technologies. My favourite way to learn is to build something with them and share the project here on GitHub.
+
 ## I ask awkward questions about good-looking numbers.
 
 **How does a business with 1.85M in revenue end up losing money on orders?**
