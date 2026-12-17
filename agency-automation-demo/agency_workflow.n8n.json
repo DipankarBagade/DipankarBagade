@@ -1,0 +1,100 @@
+{
+  "name": "Agency lead intake and weekly reporting - local sandbox",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "agency-lead-demo",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "f879983c-ba75-43da-9865-47a8c6d6f9e3",
+      "name": "Lead Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "331e0734-e42a-4ae5-9d7c-f78c69e8926d"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/lead",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {}
+      },
+      "id": "d7e33e74-aa15-4639-9490-e591e4cfa281",
+      "name": "Python Lead Intake",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "agency-weekly-report-demo",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "2a307926-62cf-447b-951f-75d7c99eb501",
+      "name": "Weekly Report Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        250
+      ],
+      "webhookId": "173000e6-9eab-4110-90a7-c89b11f72b43"
+    },
+    {
+      "parameters": {
+        "url": "http://127.0.0.1:8765/weekly-report",
+        "options": {}
+      },
+      "id": "d1b5cc36-5ce4-43fa-8614-21adbcb55511",
+      "name": "Fetch Weekly Report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        250
+      ]
+    }
+  ],
+  "connections": {
+    "Lead Webhook": {
+      "main": [
+        [
+          {
+            "node": "Python Lead Intake",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekly Report Webhook": {
+      "main": [
+        [
+          {
+            "node": "Fetch Weekly Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
